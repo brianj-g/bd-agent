@@ -1,4 +1,5 @@
 import os
+
 def get_files_info(working_directory: str, directory: str = ".") -> str:
     try:
         working_dir_absolute = os.path.abspath(working_directory)
