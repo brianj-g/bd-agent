@@ -17,10 +17,10 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
         if not os.path.isdir(target_dir):
             return f'Error: "{directory}" is not a directory'
 
-        working_dir_contents = os.listdir(target_dir)
-        entries = []
+        entries: list[str] = []
         for entry in os.listdir(target_dir):
-            entries.append(f"{entry}: file_size={os.path.getsize(f"{target_dir}/{entry}")}, is_dir={os.path.isdir(f"{target_dir}/{entry}")}")
+            file_path = os.path.join(target_dir, entry)
+            entries.append(f"- {entry}: file_size={os.path.getsize(file_path)}, is_dir={os.path.isdir(file_path)}")
         
         return "\n".join(entries) 
     except Exception as e:
