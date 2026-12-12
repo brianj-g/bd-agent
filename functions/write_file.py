@@ -16,9 +16,9 @@ def write_file(working_directory: str, file_path: str, content: str) -> str:
         if os.path.isdir(file_path_full):
             f'Error: Cannot write to "{file_path}" as it is a directory'
 
-        os.makedirs(file_path_full, exist_ok=True)
+        os.makedirs(os.path.dirname(file_path_full), exist_ok=True)
 
-        with open(file_path, 'w') as f:
+        with open(file_path_full, 'w') as f:
             f.write(content)
 
         return f'Successfully wrote to "{file_path}" ({len(content)} characters written)'
